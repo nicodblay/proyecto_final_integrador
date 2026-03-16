@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: obt_sales_enriched
+    description: "One Big Table con ventas enriquecidas con datos de clientes, productos, tiendas, tipos de cambio e indicadores HDI (2016-2018)"
+    columns:
+      - name: order_number
+        description: "Número de orden"
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_not_be_null
+
+      - name: quantity
+        description: "Cantidad vendida"
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 100
+
+      - name: order_year
+        description: "Año de la orden"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [2016, 2017, 2018]
+
+      - name: revenue_usd
+        description: "Ingreso en USD"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100000
+
+      - name: unit_price_usd
+        description: "Precio unitario en USD"
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 10000
+
+      - name: hdi_category
+        description: "Categoría HDI del país del cliente"
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: ['Very High', 'High', 'Medium', 'Low']
+
+      - name: currency_code
+        description: "Código de moneda"
+        data_tests:
+          - not_null
+          - dbt_expectations.expect_column_value_lengths_to_be_between:
+              min_value: 3
+              max_value: 3

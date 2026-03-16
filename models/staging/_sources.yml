@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: main
+    database: my_db
+    schema: main
+    tables:
+      - name: sales_raw
+      - name: customers_raw
+      - name: products_raw
+      - name: src_stores_csv
+      - name: src_exchange_rates_csv
+      - name: hdi_raw
